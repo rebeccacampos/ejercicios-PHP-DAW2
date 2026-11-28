@@ -64,28 +64,42 @@ session_destroy()
 */
 
 // funcion que mete un pedido en el JSON de pedidos
-function procesarPedido($arrayProductosEnCarrito, $rutaPedidosJSON, $totalCompra) {
+function procesarPedido(array $arrayProductosEnCarritoSesion, float $totalCompraSesion, array $pedidos) {
     
-// comprobar que se ha enviado la opcion de procesar pedido
-    if (isset($_POST["procesarPedido"])) {
+    // comprobar que se ha enviado la opcion de procesar pedido y que haya un nombre de cliente con más de 3 caracteres
+    if (isset($_POST["procesarPedido"]) && isset($_POST["cliente"]) && $_POST["cliente"]) {
         
-    $pedido = [
-        ["nombrePersona" => "pedido", "fecha" => date("Y-m-d"), "productos" => $arrayProductosEnCarrito, "importeFinal" => $totalCompra]
-    ];
+    echo "Procesandose el pedido..";
+        $nuevoPedido = ["Cliente" => $_POST["cliente"], "fecha" => date("Y-m-d"), "productos" => $arrayProductosEnCarritoSesion, "importeFinal" => $totalCompraSesion];
     
-    /*
-    $json = json_encode($productos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
-        $ruta = __DIR__ . "/../data/catalogo.json";
+        $pedidos[] = $nuevoPedido; // añade un pedido al array de pedidos
 
-        if ($json === false) {
+        $pedidoEnJSON = json_encode($nuevoPedido, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE); // transforma el pedido a JSON
+        
+        $rutaPedidosJSON = __DIR__ . "/../data/pedidos.json"; // definimos la ruta donde se va a guardar en json el array de pedidos
+
+        if ($pedidoEnJSON === false) {
             // error de codificacion
         } else {
-            $bytes = file_put_contents($ruta, $json, LOCK_EX); // LOCK_EX -> reduce los conflictos de escritura pero no genera una base de datos 
+            $bytes = file_put_contents($rutaPedidosJSON, $pedidos, LOCK_EX); // guardamos el array, no solo el nuevo pedido, porque sobreescribe todo el fichero
+            // LOCK_EX -> reduce los conflictos de escritura pero no genera una base de datos 
             
         }
-    */
-
+    
     } else {
-        return null;
+        return "No se ha podido procesar el pedido";
     }
 }
+
+
+function leerPedidos() {
+    // aquí va la lógica que consigue leer todos los pedidos guardados en el pedidos.json para mostrarlos por pantalla en pedidos.php
+}
+
+
+/* 
+
+LO QUE DEBERIAMOS HACER
+
+como configuro para que el public se pueda acceder desde fuera 
+y el resto de carpetas que solo se pueda acceder desde el propio servidor */

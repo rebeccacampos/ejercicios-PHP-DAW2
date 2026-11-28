@@ -76,17 +76,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
         }
 
-    // Aqui vamos a recalcular el valor total de la compra antes de redirigir a la misma pagina de manera que no nos sume productos que no queremos
-    $_SESSION["totalCompra"] = 0;
-        foreach($_SESSION["productosEnCarrito"] as $productoEnCarrito) {
-            $_SESSION["totalCompra"] += $productoEnCarrito["subtotalProducto"]; // tengo que utilizar subtotal porque es precio por cantidad elegida
-        }
-    
-    // Redirección PRG para evitar duplicados al recargar 
-    // Patrón POST / Redirect / GET: recargar no reenvía el formulario.
-    header("Location: carrito.php", true, 303);
-    exit;
+        // Aqui vamos a recalcular el valor total de la compra antes de redirigir a la misma pagina de manera que no nos sume productos que no queremos
+        $_SESSION["totalCompra"] = 0;
+            foreach($_SESSION["productosEnCarrito"] as $productoEnCarrito) {
+                $_SESSION["totalCompra"] += $productoEnCarrito["subtotalProducto"]; // tengo que utilizar subtotal porque es precio por cantidad elegida
+            }
+        
+        // Redirección PRG para evitar duplicados al recargar 
+        // Patrón POST / Redirect / GET: recargar no reenvía el formulario.
+            // esta redireccion borra todos los echo previos pq?¿
+        //header("Location: carrito.php", true, 303);
+        //exit;
 
+    }
+
+    if (isset($_POST["cliente"])) {
+        echo procesarPedido($_SESSION["productosEnCarrito"], $_SESSION["totalCompra"], $pedidos);
+        
     }
 } 
 
@@ -132,11 +138,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <input type="text" name="limpiarCarrito" value="true" hidden>  
         <button type="submit">Limpiar carrito</button>
     </form>
-
-    <form action="funciones.php" method="POST">
-        <button type="submit" name="procesarPedido" value="true"></button>
+    <br>
+    <hr>
+    <h3>Finaliza tu pedido: </h3>
+    <form action="#" method="post">
+        <label for="cliente">Nombre</label>
+        <input type="text" name="cliente" id="cliente"><br><br>
+        <button type="submit" name="procesarPedido" value="true">Realizar Pedido</button>
     </form>
-
 </body>
-
 </html>
+
