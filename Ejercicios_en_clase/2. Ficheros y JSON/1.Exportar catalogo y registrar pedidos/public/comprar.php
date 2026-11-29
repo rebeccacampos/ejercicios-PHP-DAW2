@@ -31,7 +31,7 @@ session_start();
 
 <body>
     <h1>Catalogo de la tienda</h1>
-    <a href="carrito.php">Volver al carrito</a>
+    <a href="carrito.php">Ir al carrito</a>
     <br>
     <br>
     <table border="1" style="border-collapse: collapse;">
@@ -59,6 +59,7 @@ session_start();
             </tr>
         <?php endforeach; ?>
     </table>
+    <br><a href="pedidos.php">Ver los pedidos</a>
 </body>
 
 </html>

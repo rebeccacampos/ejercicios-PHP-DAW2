@@ -85,13 +85,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         // Redirección PRG para evitar duplicados al recargar 
         // Patrón POST / Redirect / GET: recargar no reenvía el formulario.
             // esta redireccion borra todos los echo previos pq?¿
-        //header("Location: carrito.php", true, 303);
-        //exit;
+        header("Location: carrito.php", true, 303);
+        exit;
 
     }
 
     if (isset($_POST["cliente"])) {
-        echo procesarPedido($_SESSION["productosEnCarrito"], $_SESSION["totalCompra"], $pedidos);
+        echo procesarPedido($_SESSION["productosEnCarrito"], $_SESSION["totalCompra"]);
         
     }
 } 
@@ -111,8 +111,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <body>
     <h1>Carrito de la compra</h1>
-    <a href="comprar.php">Volver al catalogo</a>
-
+    <a href="comprar.php">Ir al catalogo</a>    
     <br>
     <br>
     <table border="1" style="border-collapse: collapse;">
@@ -145,7 +144,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <label for="cliente">Nombre</label>
         <input type="text" name="cliente" id="cliente"><br><br>
         <button type="submit" name="procesarPedido" value="true">Realizar Pedido</button>
-    </form>
+    </form><br>
+    <a href="pedidos.php">Ver los pedidos</a>
 </body>
 </html>
 

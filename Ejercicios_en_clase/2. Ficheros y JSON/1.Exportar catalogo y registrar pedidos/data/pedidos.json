@@ -1,1 +1,87 @@
-Array
+[
+    {
+        "cliente": "Rebecca",
+        "fecha": "2026-11-29",
+        "productos": [
+            {
+                "id": 4,
+                "nombre": "pantalla",
+                "precio": 120,
+                "stock": 5,
+                "cantidadEnCarrito": "1",
+                "subtotalProducto": 120
+            },
+            {
+                "id": 1,
+                "nombre": "auriculares",
+                "precio": 45.5,
+                "stock": 6,
+                "cantidadEnCarrito": "3",
+                "subtotalProducto": 136.5
+            }
+        ],
+        "importeFinal": 256.5
+    },
+    {
+        "cliente": "Marga",
+        "fecha": "2026-11-29",
+        "productos": [
+            {
+                "id": 5,
+                "nombre": "pendrive",
+                "precio": 20,
+                "stock": 2,
+                "cantidadEnCarrito": "1",
+                "subtotalProducto": 20
+            }
+        ],
+        "importeFinal": 20
+    },
+    {
+        "cliente": "Celia",
+        "fecha": "2026-11-29",
+        "productos": [
+            {
+                "id": 1,
+                "nombre": "auriculares",
+                "precio": 45.5,
+                "stock": 6,
+                "cantidadEnCarrito": "1",
+                "subtotalProducto": 45.5
+            },
+            {
+                "id": 2,
+                "nombre": "teclado",
+                "precio": 200,
+                "stock": 2,
+                "cantidadEnCarrito": "1",
+                "subtotalProducto": 200
+            },
+            {
+                "id": 4,
+                "nombre": "pantalla",
+                "precio": 120,
+                "stock": 5,
+                "cantidadEnCarrito": "1",
+                "subtotalProducto": 120
+            },
+            {
+                "id": 3,
+                "nombre": "ratón",
+                "precio": 30.2,
+                "stock": 1,
+                "cantidadEnCarrito": "1",
+                "subtotalProducto": 30.2
+            },
+            {
+                "id": 5,
+                "nombre": "pendrive",
+                "precio": 20,
+                "stock": 2,
+                "cantidadEnCarrito": "1",
+                "subtotalProducto": 20
+            }
+        ],
+        "importeFinal": 415.7
+    }
+]

@@ -10,9 +10,6 @@ $productos = [
     ["id" => 5, "nombre" => "pendrive", "precio" => 20, "stock" => 2]
 ];
 
-$pedidos = [];
-
-
 $json = json_encode($productos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
 $ruta = __DIR__ . "/../data/catalogo.json";
 
