@@ -124,7 +124,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         <?php foreach ($_SESSION["productosEnCarrito"] as $p): ?>
             <tr>
-                <td><?php echo $p["nombre"] ?></td>
+                <td><?= $p["nombre"] ?></td>
                 <td><?php echo $p["precio"] ?></td>
                 <td><?php echo $p["cantidadEnCarrito"] ?></td>
                 <td><?php echo $p["subtotalProducto"] ?></td>

@@ -1,0 +1,48 @@
+[
+    {
+        "cliente": "Rebecca",
+        "fecha": "2026-12-03",
+        "productos": [
+            {
+                "id": 1,
+                "nombre": "Auriculares",
+                "precio": 30,
+                "stock": 20,
+                "cantidadEnCarrito": 1,
+                "subtotalProducto": 30
+            },
+            {
+                "id": 5,
+                "nombre": "Pendrive",
+                "precio": 20,
+                "stock": 2,
+                "cantidadEnCarrito": 2,
+                "subtotalProducto": 40
+            }
+        ],
+        "importeFinal": 79
+    },
+    {
+        "cliente": "Celia",
+        "fecha": "2026-12-03",
+        "productos": [
+            {
+                "id": 5,
+                "nombre": "Pendrive",
+                "precio": 20,
+                "stock": 2,
+                "cantidadEnCarrito": 1,
+                "subtotalProducto": 20
+            },
+            {
+                "id": 4,
+                "nombre": "Pantalla",
+                "precio": 120,
+                "stock": 5,
+                "cantidadEnCarrito": 1,
+                "subtotalProducto": 120
+            }
+        ],
+        "importeFinal": 128
+    }
+]
