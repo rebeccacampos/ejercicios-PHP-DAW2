@@ -13,6 +13,7 @@ require_once __DIR__ . "/../src/funciones.php";
 <head>
     <meta charset="UTF-8">
     <title>Pedidos realizados</title>
+    <link rel="stylesheet" href="../style/style.css">
 </head>
 <body>
     <h1>Pedidos realizados</h1>

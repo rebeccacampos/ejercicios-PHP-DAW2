@@ -1,0 +1,115 @@
+/* Estilos generales sencillos */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 16px;
+    background-color: #f7f8fa;
+    color: #222;
+    line-height: 1.5;
+}
+
+h1, h3 {
+    margin-top: 0;
+    color: #1f2937;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    margin: 12px 0;
+}
+
+th, td {
+    border: 1px solid #d1d5db;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #eef2ff;
+    color: #1e3a8a;
+}
+
+tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+/* Formularios y botones */
+form {
+    margin: 12px 0;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background-color: #fff;
+}
+
+input[type="number"] {
+    width: 75px;
+}
+
+button {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 4px;
+    background-color: #2563eb;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Bloque resumen / desglose del carrito */
+.resumen-pedido {
+    background-color: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 14px 0;
+}
+
+.resumen-pedido p {
+    margin: 6px 0;
+}
+
+.total-final {
+    font-size: 1.15em;
+    color: #111827;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 8px;
+    margin-top: 10px;
+}
+
+/* Mensajes de error */
+.errores-box {
+    background-color: #fef2f2;
+    border: 1px solid #dc2626;
+    color: #991b1b;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 12px 0;
+}
