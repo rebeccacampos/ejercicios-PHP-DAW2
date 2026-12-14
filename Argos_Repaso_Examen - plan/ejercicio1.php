@@ -1,12 +1,10 @@
 <?php
 // TODO: implementar recepción, validación y lógica del ejercicio.
 $nombre = $edad = $especialidad = $experiencia = "";
-$enviado = $nombreValido = $edadValido = $especialidadValido = $experienciaValido = false;
+$procesados = $nombreValido = $edadValido = $especialidadValido = $experienciaValido = false;
 
 // Comprueba el método
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $enviado = false;
-
     // nombre no vacío
     $nombre = trim($_POST["nombre"]);
     if ($nombre != "") {
@@ -34,10 +32,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     if ($nombreValido && $edadValido && $especialidadValido && $experienciaValido) {
-        $enviado = true;
-        // Si hay errores, muestra un aviso y no proceses el registro. 
-        } else {
-            $enviado = false;
+        $procesados = true;
+    // Si hay errores, muestra un aviso y no proceses el registro. 
+    } else {
+        $procesados = false;
     }
 }
 
@@ -63,8 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 de 3 a 9, defensa de la estación; 
                 desde 10, operaciones especiales.
             */
-            if ($enviado) {
-                echo "Formulario enviado";
+            if ($procesados) {
                 echo "Nombre: $nombre";
                 echo "Edad: $edad";
                 echo "Especialidad: $especialidad";
@@ -83,10 +80,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 echo "El nombre no puede estar vacío";
             }
             if (!$edadValido) {
-                if ($edadIsInt) {
+                if (!$edadIsInt) {
                     echo "Edad tiene que ser un integer";
-                } else {
-                    echo "Edad no puede estar entre 18 y 70 años";
+                } 
+                if ($edad < 18 || $edad > 70) {
+                    echo "Edad tiene que estar entre 18 y 70 años";
                 }
             }
             if (!$especialidadValido) {
@@ -95,7 +93,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if (!$experienciaValido) {
                 if ($edadIsInt) {
                     echo "Experiencia tiene que ser un integer";
-                } else {
+                }
+                if {
                     echo "La experiencia tiene que ser entre 0 y la edad menos 18 anños";
                 }
             }

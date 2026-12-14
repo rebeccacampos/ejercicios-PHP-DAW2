@@ -17,23 +17,25 @@ $modulos = [
 function calcularMedia($lecturas) {
     $suma = 0;
     foreach ($lecturas as $temperatura) {
-        $suma = $temperatura;
+        $suma += $temperatura;
     }
     $media = $suma / count($lecturas);
-    echo $media;
+    return $media;
 }
-$alertas = 0
+$alertas = 0;
+
 foreach ($modulos as $modulo) {
     $nombre = $modulo["nombre"];
-    $lecturas = $modulo["temperaturas"];
-    $media = calcularMedia();
+    $lecturas = $modulo["lecturas"];
+    $media = calcularMedia($lecturas);
     echo "<p>$nombre: $media grados";
-    if ($media < 30) {
-        echo " - ALERTA";
+    if ($media > 30) {
+        echo " (ALERTA)";
         $alertas++;
     }
     echo "</p>";
 }
+
 echo "<h2>Total de alertas: $alertas</h2>";
 ?>
 <p><a href="index.html">Volver al centro de mando</a></p></body></html>
