@@ -2,6 +2,27 @@
     {
         "cliente": "Rebecca",
         "fecha": "2026-12-03",
+        "entrega": "normal",
+        "pago": "tarjeta",
+        "regalo": true,
+        "productos": [
+            {
+                "id": 1,
+                "nombre": "Auriculares",
+                "precio": 30,
+                "stock": 20,
+                "cantidadEnCarrito": 1,
+                "subtotalProducto": 30
+            }
+        ],
+        "importeFinal": 35
+    },
+    {
+        "cliente": "Juan<prueba>&&()",
+        "fecha": "2026-12-03",
+        "entrega": "normal",
+        "pago": "tarjeta",
+        "regalo": false,
         "productos": [
             {
                 "id": 1,
@@ -16,16 +37,61 @@
                 "nombre": "Pendrive",
                 "precio": 20,
                 "stock": 2,
+                "cantidadEnCarrito": 1,
+                "subtotalProducto": 20
+            }
+        ],
+        "importeFinal": 53
+    },
+    {
+        "cliente": "fabiana",
+        "fecha": "2026-12-03",
+        "entrega": "normal",
+        "pago": "tarjeta",
+        "regalo": true,
+        "productos": [
+            {
+                "id": 1,
+                "nombre": "Auriculares",
+                "precio": 30,
+                "stock": 20,
+                "cantidadEnCarrito": 1,
+                "subtotalProducto": 30
+            },
+            {
+                "id": 5,
+                "nombre": "Pendrive",
+                "precio": 20,
+                "stock": 2,
+                "cantidadEnCarrito": 1,
+                "subtotalProducto": 20
+            },
+            {
+                "id": 2,
+                "nombre": "Teclado",
+                "precio": 200,
+                "stock": 2,
                 "cantidadEnCarrito": 2,
-                "subtotalProducto": 40
+                "subtotalProducto": 400
             }
         ],
-        "importeFinal": 79
+        "importeFinal": 407
     },
     {
-        "cliente": "Celia",
+        "cliente": "César",
         "fecha": "2026-12-03",
+        "entrega": "normal",
+        "pago": "tarjeta",
+        "regalo": false,
         "productos": [
+            {
+                "id": 1,
+                "nombre": "Auriculares",
+                "precio": 30,
+                "stock": 20,
+                "cantidadEnCarrito": 1,
+                "subtotalProducto": 30
+            },
             {
                 "id": 5,
                 "nombre": "Pendrive",
@@ -33,39 +99,8 @@
                 "stock": 2,
                 "cantidadEnCarrito": 1,
                 "subtotalProducto": 20
-            },
-            {
-                "id": 4,
-                "nombre": "Pantalla",
-                "precio": 120,
-                "stock": 5,
-                "cantidadEnCarrito": 1,
-                "subtotalProducto": 120
             }
         ],
-        "importeFinal": 128
-    },
-    {
-        "cliente": "Juan",
-        "fecha": "2026-12-03",
-        "productos": [
-            {
-                "id": 5,
-                "nombre": "Pendrive",
-                "precio": 20,
-                "stock": 2,
-                "cantidadEnCarrito": 1,
-                "subtotalProducto": 20
-            },
-            {
-                "id": 4,
-                "nombre": "Pantalla",
-                "precio": 120,
-                "stock": 5,
-                "cantidadEnCarrito": 1,
-                "subtotalProducto": 120
-            }
-        ],
-        "importeFinal": 128
+        "importeFinal": 53
     }
 ]

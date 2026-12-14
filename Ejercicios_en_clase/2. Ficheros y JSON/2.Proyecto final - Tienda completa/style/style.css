@@ -15,7 +15,7 @@ body {
 
 h1, h3 {
     margin-top: 0;
-    color: #1f2937;
+    color: rgb(141, 179, 141);;
 }
 
 a {
@@ -44,8 +44,9 @@ th, td {
 
 th {
     background-color: #eef2ff;
-    color: #1e3a8a;
+    color: rgb(108, 145, 108);
 }
+    
 
 tr:nth-child(even) {
     background-color: #f9fafb;

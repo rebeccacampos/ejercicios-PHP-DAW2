@@ -268,14 +268,14 @@ function procesarCalculosPedido(array $productosCatalogo, array $datosUsuario, a
         $total = $subtotalConDescuento + $costeEnvio + $costeRegalo;
 
         return ["todoOK" => true, 
-                            "subtotal" => $subtotal,
-                            "total" => $total,
-                            "descuento" => $descuento,
-                            "subtotalConDescuento" => $subtotalConDescuento,
-                            "costeEnvio" => $costeEnvio,
-                            "activadoEnvioGratis" => $subtotalConDescuento >= 90,
-                            "costeRegalo" => $costeRegalo
-                        ];
+                "subtotal" => $subtotal,
+                "total" => $total,
+                "descuento" => $descuento,
+                "subtotalConDescuento" => $subtotalConDescuento,
+                "costeEnvio" => $costeEnvio,
+                "activadoEnvioGratis" => $subtotalConDescuento >= 90,
+                "costeRegalo" => $costeRegalo
+            ];
     } else {
         $validacion[] = "Error al hacer los cálculos de tu pedido";
 
@@ -288,13 +288,13 @@ function procesarCalculosPedido(array $productosCatalogo, array $datosUsuario, a
 
 // Formatea un importe numérico con dos decimales y símbolo de euro.
 function formatearImporte(float|int $importe): string {
-    return number_format((float) $importe, 2, ",", ".") . " €";
+    return number_format( $importe, 2, ",", ".") . " €";
 }
 
 
 // Escapa un valor para mostrarlo en HTML sin que se interpreten etiquetas o scripts.
-function escaparHTML(mixed $valor): string {
-    return htmlspecialchars((string) ($valor ?? ""), ENT_QUOTES, "UTF-8");
+function escaparHTML(mixed $valor) {
+    return htmlspecialchars(($valor ?? ""), ENT_QUOTES, "UTF-8");
 }
 
 
@@ -337,13 +337,13 @@ function añadirProductoAlCarrito(array $catalogo, array &$carrito, int $idProdu
 
     $indiceExistente = null;
     foreach ($carrito as $i => $item) {
-        if ((int) ($item["id"] ?? 0) === $idProducto) {
+        if (($item["id"] ?? 0) === $idProducto) {
             $indiceExistente = $i;
             break;
         }
     }
 
-    $unidadesActuales = $indiceExistente !== null ? (int) ($carrito[$indiceExistente]["cantidadEnCarrito"] ?? 0) : 0;
+    $unidadesActuales = $indiceExistente !== null ? ($carrito[$indiceExistente]["cantidadEnCarrito"] ?? 0) : 0;
     $nuevaCantidad = $unidadesActuales + $cantidad;
 
     if ($nuevaCantidad > $stockDisponible) {
@@ -356,11 +356,11 @@ function añadirProductoAlCarrito(array $catalogo, array &$carrito, int $idProdu
 
     if ($indiceExistente !== null) {
         $carrito[$indiceExistente]["cantidadEnCarrito"] = $nuevaCantidad;
-        $carrito[$indiceExistente]["subtotalProducto"] = round($nuevaCantidad * (float) $producto["precio"], 2);
+        $carrito[$indiceExistente]["subtotalProducto"] = round($nuevaCantidad * $producto["precio"], 2);
     } else {
         $nuevoItem = $producto;
         $nuevoItem["cantidadEnCarrito"] = $cantidad;
-        $nuevoItem["subtotalProducto"] = round($cantidad * (float) $producto["precio"], 2);
+        $nuevoItem["subtotalProducto"] = round($cantidad * $producto["precio"], 2);
         $carrito[] = $nuevoItem;
     }
 
@@ -473,7 +473,7 @@ function mostrarPedidos() {
 
 
 // funcion que mete un pedido en el JSON de pedidos y si hay error devuelve el error
-function procesarPedido(array $arrayProductosEnCarritoSesion, float $totalCompraSesion) {
+function procesarPedido(array $arrayProductosEnCarritoSesion, float $totalCompraSesion, array $desglose = []) {
     
     // comprobar que se ha enviado la opcion de procesar pedido 
     if (isset($_POST["procesarPedido"]) && isset($_POST["cliente"])) {
@@ -481,11 +481,21 @@ function procesarPedido(array $arrayProductosEnCarritoSesion, float $totalCompra
         // leer los pedidos ya existentes en pedidos.json 
         $lectura = leerPedidos();
         $pedidos = $lectura !== "Error de lectura" ? $lectura : [];
+
+        $subtotal = $desglose["subtotal"] ?? $totalCompraSesion;
+        $descuento = $desglose["descuento"] ?? 0.0;
+        $costeEnvio = $desglose["costeEnvio"] ?? 0.0;
+        $costeRegalo = $desglose["costeRegalo"] ?? 0.0;
+
         //echo "Procesandose el pedido..";
-        $nuevoPedido = ["cliente" => $_POST["cliente"], 
-                        "fecha" => date("Y-m-d"), 
-                        "productos" => $arrayProductosEnCarritoSesion, 
-                        "importeFinal" => $totalCompraSesion];
+        $nuevoPedido = [
+            "cliente" => $_POST["cliente"],
+            "fecha" => date("Y-m-d"),
+            "entrega" => $desglose["entrega"] ?? ($_POST["entrega"] ?? "normal"),
+            "pago" => $desglose["pago"] ?? ($_POST["pago"] ?? "tarjeta"),
+            "regalo" => !empty($desglose["regalo"]) || isset($_POST["regalo"]),
+            "productos" => $arrayProductosEnCarritoSesion,
+            "importeFinal" => $totalCompraSesion];
     
         $pedidos[] = $nuevoPedido; // añade un pedido al array de pedidos
 

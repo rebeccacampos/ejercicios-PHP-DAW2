@@ -64,9 +64,8 @@ $totalCompra = $_SESSION["totalCompra"] ?? 0.0;
                     <td><?= formatearImporte($p["subtotalProducto"] ?? 0) ?></td>
                 </tr>
             <?php endforeach; ?>
-        </table>
+        </table>    
     <?php endif; ?>
-    <br>
     <!-- Botón para vaciar el carrito mediante POST -->
     <form action="carrito.php" method="POST">
         <input type="text" name="limpiarCarrito" value="true" hidden>
@@ -77,6 +76,7 @@ $totalCompra = $_SESSION["totalCompra"] ?? 0.0;
 
     <h3>Finaliza tu pedido:</h3>
     <form action="carrito.php" method="post">
+        <strong>Total: <?= formatearImporte($totalCompra) ?></strong><br><br>
         <label for="cliente">Nombre</label>
         <input type="text" name="cliente" id="cliente" value="<?= escaparHTML($clienteInput) ?>"><br><br>
 
@@ -108,35 +108,6 @@ $totalCompra = $_SESSION["totalCompra"] ?? 0.0;
         </p>
         <button type="submit" name="procesarPedido" value="true">Realizar Pedido</button>
     </form><br>
-    <h3>Resumen de tu pedido:</h3>
-
-    <?php
-        $datosDesglose = [
-            "cliente" => $clienteInput !== "" ? $clienteInput : "Cliente",
-            "entrega" => $entregaInput,
-            "pago" => $pagoInput,
-            "regalo" => $regaloInput,
-        ];
-        $resumenCarrito = !empty($carrito)
-            ? procesarCalculosPedido($productos ?? [], $datosDesglose, $carrito)
-            : null;
-    ?>
-
-    <?php if (is_array($resumenCarrito) && !empty($resumenCarrito["todoOK"])): ?>
-        <div>
-            <p>Subtotal productos: <?= formatearImporte($resumenCarrito["subtotal"]) ?></p>
-            <p>Descuento (10% si subtotal &ge; 100 &euro;): -<?= formatearImporte($resumenCarrito["descuento"]) ?></p>
-            <p>Subtotal tras descuento: <?= formatearImporte($resumenCarrito["subtotalConDescuento"]) ?></p>
-            <p>
-                Coste de envío: <?= formatearImporte($resumenCarrito["costeEnvio"]) ?>
-                <?= !empty($resumenCarrito["activadoEnvioGratis"]) ? "(Envío gratis aplicado)" : "" ?>
-            </p>
-            <p>Envoltorio de regalo: <?= formatearImporte($resumenCarrito["costeRegalo"]) ?></p>
-            <p><strong>Total a pagar: <?= formatearImporte($resumenCarrito["total"]) ?></strong></p>
-        </div>
-    <?php else: ?>
-        <p><strong>Total del carrito: <?= formatearImporte($totalCompra) ?></strong></p>
-    <?php endif; ?>
 
 </body>
 
