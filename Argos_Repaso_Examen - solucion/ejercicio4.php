@@ -14,22 +14,23 @@ $modulos = [
     ["nombre" => "Enfermería", "lecturas" => [21, 22, 23]],
     ["nombre" => "Reactor", "lecturas" => [42, 45, 48]]
 ];
-function calcularMedia($lecturas) {
+function calcularMedia(array $lecturas) { // faltaba el tipo de dato del parámetro 
     $suma = 0;
     foreach ($lecturas as $temperatura) {
-        $suma = $temperatura;
+        $suma += $temperatura; // no está haciendo correctamente el sumatorio
     }
     $media = $suma / count($lecturas);
-    echo $media;
+    return $media; //  error: necesitamos que devuelva la media para poder utilizarla después
+    //echo $media; // error: la media ya se esta mostrando abajo y mo tiene sentido mostrarlo aquí ya que el objetivo de la funcion es devolver el dato
 }
-$alertas = 0
+$alertas = 0; // error: faltaba el punto y coma
 foreach ($modulos as $modulo) {
     $nombre = $modulo["nombre"];
-    $lecturas = $modulo["temperaturas"];
-    $media = calcularMedia();
-    echo "<p>$nombre: $media grados";
+    $lecturas = $modulo["lecturas"]; // error los datos se encuentran en "lecturas" no en temperaturas
+    $media = calcularMedia($lecturas); // tiene que devolver un valor porque sino da error y le falta el parametro de entrada que es un array
+    echo "<p>$nombre $media Cº";
     if ($media < 30) {
-        echo " - ALERTA";
+        echo " (alerta)";
         $alertas++;
     }
     echo "</p>";

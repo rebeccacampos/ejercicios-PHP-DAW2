@@ -8,7 +8,7 @@ $planetas = [
     ["nombre" => "Andoria", "sector" => "Alfa", "distancia" => 11, 
     "navesHostiles" => 3, "habitable" => "Si"],
 
-    ["nombre" => "Qo'noS ", "sector" => "Beta", "distancia" => 90, 
+    ["nombre" => "Qo'noS", "sector" => "Beta", "distancia" => 90, 
     "navesHostiles" => 12, "habitable" => "Si"],
 
     ["nombre" => "Risa", "sector" => "Alfa", "distancia" => 45, 
